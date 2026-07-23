@@ -26,13 +26,14 @@ import input
 from setup import setup
 
 # ---------------------------------------------------------------------------
-# Config — adjust these for your machine
-# ---------------------------------------------------------------------------
-
-
-# ---------------------------------------------------------------------------
 # LLM call with tool-calling loop
 # ---------------------------------------------------------------------------
+
+
+def trim_history(history, max_messages=10):
+    system = history[0]
+    recent = history[-max_messages:]
+    return [system] + recent
 
 
 def ask_ollama(messages: list, OLLAMA_URL, OLLAMA_MODEL, TOOLS) -> dict:
@@ -63,6 +64,7 @@ def run_turn(
     history.append({"role": "user", "content": user_text})
 
     for _ in range(5):  # cap tool-call loops so a confused model can't spin forever
+        trim_history(history)
         message = ask_ollama(history, OLLAMA_URL, OLLAMA_MODEL, TOOLS)
         history.append(message)
 

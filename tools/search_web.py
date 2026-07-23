@@ -44,7 +44,7 @@ def run(args: dict, TOOLS_CONTEXT=None) -> str:
     if not results:
         return f"No results found for {query}"
 
-    # sort and take top 10 results
+    # sort and take top n results
     results_sorted = sorted(results, key=lambda r: r.get("score", 0), reverse=True)[:5]
 
     # compile results
