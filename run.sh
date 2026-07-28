@@ -10,7 +10,7 @@ if [ "$(docker inspect -f '{{.State.Running}}' searxng 2>/dev/null)" != "true" ]
     echo "Creating SearXNG container..."
     docker run -d --name searxng \
       -p 8080:8080 \
-      -v /home/alex/hobby_coding/jarvis/searxng:/etc/searxng \
+      -v /home/alex/Hobby_Coding/Jarvis/searxng:/etc/searxng \
       searxng/searxng
   fi
 else
@@ -25,4 +25,4 @@ done
 echo "SearXNG ready."
 clear
 
-time python main.py
+time python tui.py

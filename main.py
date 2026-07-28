@@ -18,9 +18,8 @@ import subprocess
 import sys
 import tempfile
 import select
-from pathlib import Path
-
 import requests
+from pathlib import Path
 
 import input
 from setup import setup
@@ -37,18 +36,30 @@ def trim_history(history, max_messages=10):
 
 
 def ask_ollama(messages: list, OLLAMA_URL, OLLAMA_MODEL, TOOLS) -> dict:
+    payload = {
+        "model": OLLAMA_MODEL,
+        "messages": messages,
+        "tools": TOOLS,
+        "stream": False,
+        "options": {"temperature": 0.1},
+    }
+
+    # log the payload
+    print(json.dumps(payload))
+    print(f"Tool count: {len(['tools'])}")
+
     resp = requests.post(
         OLLAMA_URL,
-        json={
-            "model": OLLAMA_MODEL,
-            "messages": messages,
-            "tools": TOOLS,
-            "stream": False,
-            "options": {"temperature": 0.1},
-        },
+        json=payload,
         timeout=120,
     )
+
+    if not resp.ok:
+        print("OLLAMA ERROR BODY")
+        print(resp.text)
+
     resp.raise_for_status()
+
     return resp.json()["message"]
 
 
@@ -64,7 +75,6 @@ def run_turn(
     history.append({"role": "user", "content": user_text})
 
     for _ in range(5):  # cap tool-call loops so a confused model can't spin forever
-        trim_history(history)
         message = ask_ollama(history, OLLAMA_URL, OLLAMA_MODEL, TOOLS)
         history.append(message)
 
@@ -165,6 +175,9 @@ def main():
                 continue
 
             print(f"You: {user_text}")
+
+            # trim history
+            history = trim_history(history)
 
             # Call agent
             reply = run_turn(

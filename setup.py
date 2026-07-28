@@ -17,7 +17,7 @@ def setup() -> dict:
     OLLAMA_MODEL = "llama3-groq-tool-use-8k:latest"
 
     # STT setup
-    HUGGINGFACE_API_KEY = os.getenv("API_KEY")
+    # HUGGINGFACE_API_KEY = os.getenv("API_KEY")
     WHISPER_MODEL_SIZE = "small.en"  # tiny.en / base.en / small.en
     SAMPLE_RATE = 16000
     WHISPER_MODEL = WhisperModel(WHISPER_MODEL_SIZE, device="cpu", compute_type="int8")
@@ -48,7 +48,7 @@ def setup() -> dict:
         "TOOLS": TOOLS,
         "TOOLS_IMPL": TOOLS_IMPL,
         "TOOLS_CONTEXT": {
-            "HUGGINGFACE_API_KEY": HUGGINGFACE_API_KEY,
+            # "HUGGINGFACE_API_KEY": HUGGINGFACE_API_KEY,
             "SEARXNG_URL": SEARXNG_URL,
             "PIPER_BIN": PIPER_BIN,
             "PIPER_VOICE_PATH": PIPER_VOICE_PATH,
